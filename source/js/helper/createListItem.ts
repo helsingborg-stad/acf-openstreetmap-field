@@ -4,7 +4,25 @@ class ListItemHelper {
     public createLayerGroupListItem(title: string): HTMLLIElement {
         const li = document.createElement('li');
         li.classList.add('button', 'button-large');
-        li.innerHTML = `<span style="display: flex; justify-content: space-between; align-items: center; width: 100%;"><span data-js-title>${title}</span><span class="acf-openstreetmap__edit-layer-group" data-js-edit>${this.language?.edit ?? 'edit'}</span></span><div class="line-horizontal arrow-right"></div>`;
+
+        const wrapper = document.createElement('span');
+        wrapper.style.cssText = 'display: flex; justify-content: space-between; align-items: center; width: 100%;';
+
+        const titleElement = document.createElement('span');
+        titleElement.setAttribute('data-js-title', '');
+        titleElement.textContent = title;
+
+        const editElement = document.createElement('span');
+        editElement.classList.add('acf-openstreetmap__edit-layer-group');
+        editElement.setAttribute('data-js-edit', '');
+        editElement.textContent = this.language?.edit ?? 'edit';
+
+        wrapper.append(titleElement, editElement);
+
+        const arrow = document.createElement('div');
+        arrow.classList.add('line-horizontal', 'arrow-right');
+
+        li.append(wrapper, arrow);
         return li;
     }
 
@@ -12,7 +30,20 @@ class ListItemHelper {
         const li = document.createElement('li');
         li.classList.add('button');
         li.style.borderRadius = '20px';
-        li.innerHTML = `<span style="display: flex; align-items: center; gap: .25rem;"><span style="border-radius: 50%; width: .25rem; height: .25rem; background-color:${color};"></span><span data-js-title>${title}</span></span>`;
+
+        const wrapper = document.createElement('span');
+        wrapper.style.cssText = 'display: flex; align-items: center; gap: .25rem;';
+
+        const dot = document.createElement('span');
+        dot.style.cssText = 'border-radius: 50%; width: .25rem; height: .25rem;';
+        dot.style.backgroundColor = color;
+
+        const titleElement = document.createElement('span');
+        titleElement.setAttribute('data-js-title', '');
+        titleElement.textContent = title;
+
+        wrapper.append(dot, titleElement);
+        li.appendChild(wrapper);
 
         return li;
     }
@@ -21,7 +52,13 @@ class ListItemHelper {
         const li = document.createElement('li');
         li.classList.add('button');
         li.style.borderRadius = '20px';
-        li.innerHTML = `<span style="border-radius: 50%; width: .25rem; height: .25rem;" data-js-title>${title}</span>`;
+
+        const titleElement = document.createElement('span');
+        titleElement.style.cssText = 'border-radius: 50%; width: .25rem; height: .25rem;';
+        titleElement.setAttribute('data-js-title', '');
+        titleElement.textContent = title;
+
+        li.appendChild(titleElement);
 
         return li;
     }

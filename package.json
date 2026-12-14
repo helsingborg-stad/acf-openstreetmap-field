@@ -14,7 +14,7 @@
         "@helsingborg-stad/openstreetmap": "^0.53.6",
         "sass": "^1.49.7",
         "typescript": "^5.3.3",
-        "vite": "^7.1.2",
+        "vite": "^7.3.7",
         "vite-config-factory": "^1.0.1"
     },
     "browser": {

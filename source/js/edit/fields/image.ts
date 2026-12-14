@@ -41,8 +41,10 @@ class Image implements Field {
             return;
         }
 
-        this.imagePreview.innerHTML = `<img src="${this.getValue()}" style="margin-top: 1rem; max-width: 100%; max-height: 100%; border: 1px solid #ccc;">
-`;
+        const img = document.createElement('img');
+        img.src = this.getValue();
+        img.style.cssText = 'margin-top: 1rem; max-width: 100%; max-height: 100%; border: 1px solid #ccc;';
+        this.imagePreview.replaceChildren(img);
     }
 
     public getContainer(): HTMLElement|null {
