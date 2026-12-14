@@ -41,10 +41,25 @@ class Image implements Field {
             return;
         }
 
+        const imageUrl = this.getSafeImageUrl(this.getValue());
+        if (!imageUrl) {
+            this.imagePreview.replaceChildren();
+            return;
+        }
+
         const img = document.createElement('img');
-        img.src = this.getValue();
+        img.src = imageUrl;
         img.style.cssText = 'margin-top: 1rem; max-width: 100%; max-height: 100%; border: 1px solid #ccc;';
         this.imagePreview.replaceChildren(img);
+    }
+
+    private getSafeImageUrl(value: string): string|null {
+        try {
+            const url = new URL(value, window.location.href);
+            return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
+        } catch {
+            return null;
+        }
     }
 
     public getContainer(): HTMLElement|null {
