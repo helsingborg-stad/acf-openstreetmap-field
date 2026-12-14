@@ -32,7 +32,7 @@ class LayerGroupsList implements LayerGroupsListInterface {
             this.removeIsActiveClass();
             this.defaultLayerGroup?.classList.add(this.activeClass);
             if (this.styleElement) {
-                this.styleElement.innerHTML = '';
+                this.styleElement.textContent = '';
             }
 
             LayerGroupData.setActiveLayerGroup(null);
@@ -64,7 +64,8 @@ class LayerGroupsList implements LayerGroupsListInterface {
 
     public setStyleHtml(layerGroupData: LayerGroupDataInterface): void {
         if (this.styleElement) {
-            this.styleElement.innerHTML = `[${this.layerAttribute}]:not([${this.layerAttribute}="${layerGroupData.getId()}"]), [data-js-image-overlay-list]:has([${this.layerAttribute}]:not([${this.layerAttribute}="${layerGroupData.getId()}"])):not(:has(li:not([${this.layerAttribute}]))) { display: none; }
+            const id = CSS.escape(layerGroupData.getId());
+            this.styleElement.textContent = `[${this.layerAttribute}]:not([${this.layerAttribute}="${id}"]), [data-js-image-overlay-list]:has([${this.layerAttribute}]:not([${this.layerAttribute}="${id}"])):not(:has(li:not([${this.layerAttribute}]))) { display: none; }
              `;
         }
     }
